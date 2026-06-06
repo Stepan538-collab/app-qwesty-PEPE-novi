@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuestBook</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- PIN Setup -->
+    <div id="pinSetupScreen" class="screen hidden">
+
+        <div class="card">
+
+            <h1> QuestBook</h1>
+
+            <h2>První spuštění</h2>
+
+            <p>Nastav PIN pro Secret Questy</p>
+
+            <input
+                type="password"
+                id="newPin"
+                placeholder="PIN"
+            >
+
+            <input
+                type="password"
+                id="confirmPin"
+                placeholder="Potvrdit PIN"
+            >
+
+            <button id="savePinBtn">
+                Vytvořit PIN
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- PIN Modal -->
+
+    <div id="pinModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <h3>Zadej PIN</h3>
+
+            <input
+                type="password"
+                id="pinInput"
+                placeholder="PIN"
+            >
+
+            <button id="unlockBtn">
+                Odemknout
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- APP -->
+
+    <div id="app">
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <h1> QuestBook</h1>
+
+            <div class="level-box">
+
+                <div class="level-row">
+
+                    <span>
+                        Level
+                        <span id="level">1</span>
+                    </span>
+
+                    <span id="currentXP">
+                        0 XP
+                    </span>
+
+                </div>
+
+                <div class="xp-bar">
+
+                    <div
+                        id="xpFill"
+                        class="xp-fill"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- QUESTS PAGE -->
+
+        <main
+            id="questsPage"
+            class="page active"
+        >
+
+            <!-- SUMMER -->
+
+            <section class="folder">
+
+                <div
+                    class="folder-header"
+                    data-target="summerFolder"
+                >
+                     Letní Questy
+                </div>
+
+                <div
+                    id="summerFolder"
+                    class="folder-content"
+                ></div>
+
+            </section>
+
+            <!-- SIDE -->
+
+            <section class="folder">
+
+                <div
+                    class="folder-header"
+                    data-target="sideFolder"
+                >
+                     Side Questy
+                </div>
+
+                <div
+                    id="sideFolder"
+                    class="folder-content"
+                ></div>
+
+            </section>
+
+            <!-- MAIN -->
+
+            <section class="folder">
+
+                <div
+                    class="folder-header"
+                    data-target="mainFolder"
+                >
+                     Main Questy
+                </div>
+
+                <div
+                    id="mainFolder"
+                    class="folder-content"
+                ></div>
+
+            </section>
+
+            <!-- SECRET -->
+
+            <section class="folder">
+
+                <div
+                    class="folder-header"
+                    data-target="secretFolder"
+                >
+                     Secret Questy
+                </div>
+
+                <div
+                    id="secretFolder"
+                    class="folder-content"
+                ></div>
+
+            </section>
+
+        </main>
+
+        <!-- GALLERY PAGE -->
+
+        <main
+            id="galleryPage"
+            class="page"
+        >
+
+            <h2>
+                 Galerie
+            </h2>
+
+            <div
+                id="galleryGrid"
+                class="gallery-grid"
+            ></div>
+
+        </main>
+
+        <!-- ADD PAGE -->
+
+        <main
+            id="addPage"
+            class="page"
+        >
+
+            <div class="card">
+
+                <h2>
+                     Nový Quest
+                </h2>
+
+                <input
+                    type="text"
+                    id="questTitle"
+                    placeholder="Název questu"
+                >
+
+                <select id="questType">
+
+                    <option value="summer">
+                         Letní Quest
+                    </option>
+
+                    <option value="side">
+                         Side Quest
+                    </option>
+
+                    <option value="main">
+                         Main Quest
+                    </option>
+
+                    <option value="secret">
+                         Secret Quest
+                    </option>
+
+                </select>
+
+                <button id="addQuestBtn">
+                    Přidat Quest
+                </button>
+
+            </div>
+
+        </main>
+
+        <!-- GAMES PAGE -->
+
+        <main
+            id="gamesPage"
+            class="page"
+        >
+
+            <div class="card">
+
+                <h2>
+                     Hry
+                </h2>
+
+                <div class="games-grid">
+
+    <div class="card">
+
+    <h2>🎮 Herní centrum</h2>
+
+    <div class="games-grid">
+
+        <button class="game-btn" onclick="openSnake()">
+            🐍 Had
+        </button>
+
+        <button class="game-btn" onclick="startReflex()">
+            ⚡ Reflex Test
+        </button>
+
+        <button class="game-btn" onclick="startMemory()">
+            🧠 Memory
+        </button>
+
+    </div>
+
+</div>
+
+<div id="gameArea"></div>
+
+                <p class="small-text">
+                    Hry budou přidány v další verzi.
+                </p>
+
+            </div>
+
+        </main>
+
+        <!-- SETTINGS PAGE -->
+
+        <main
+            id="settingsPage"
+            class="page"
+        >
+
+            <div class="card">
+
+                <h2>
+                     Nastavení
+                </h2>
+
+                <button id="changePinBtn">
+                    Změnit PIN
+                </button>
+
+            </div>
+
+        </main>
+
+        <!-- BOTTOM NAV -->
+
+        <nav class="bottom-nav">
+
+            <button
+                class="nav-btn active"
+                data-page="questsPage"
+            >
+                <img
+                    src="icons/home.png"
+                    class="nav-icon"
+                    alt="Home"
+                >
+            </button>
+
+            <button
+                class="nav-btn"
+                data-page="galleryPage"
+            >
+                <img
+                    src="icons/gallery.png"
+                    class="nav-icon"
+                    alt="Gallery"
+                >
+            </button>
+
+            <button
+                class="nav-btn"
+                data-page="addPage"
+            >
+                <img
+                    src="icons/add.png"
+                    class="nav-icon"
+                    alt="Add"
+                >
+            </button>
+
+            <button
+                class="nav-btn"
+                data-page="gamesPage"
+            >
+                <img
+                    src="icons/game.png"
+                    class="nav-icon"
+                    alt="Games"
+                >
+            </button>
+
+            <button
+                class="nav-btn"
+                data-page="settingsPage"
+            >
+                <img
+                    src="icons/settings.png"
+                    class="nav-icon"
+                    alt="Settings"
+                >
+            </button>
+
+        </nav>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
